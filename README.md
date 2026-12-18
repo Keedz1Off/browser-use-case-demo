@@ -4,7 +4,9 @@ Stefan Somin's case study of a browser tool's navigation boundary.
 
 **Expected behavior.** When the tool reports that navigation was blocked, the network outcome should match the reported decision.
 
-**Observed behavior.** In a controlled direct-tool experiment, the tool reported a block while an independent receiver recorded a request.
+**My work.** I compared the tool's reported outcome with the request log from a receiver I controlled.
+
+**Observed behavior.** The tool reported a block while the receiver recorded a request.
 
 ```mermaid
 flowchart LR
