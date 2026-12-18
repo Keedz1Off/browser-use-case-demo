@@ -8,10 +8,16 @@ A navigation block should prevent the associated network request. In a direct to
 
 ```mermaid
 flowchart LR
-    Test["Controlled tool call"] --> Response["Tool reports a block"]
-    Test --> Network["Receiver records a request"]
-    Response --> Result["The observations disagree"]
-    Network --> Result
+    Rule(["Navigation boundary"]) --- Allow["Allowed navigation"]
+    Rule --- Deny["Navigation reported blocked"]
+    Allow --> Expected["Expected path · request can reach its destination"]
+    Deny --> Logged["Recorded outcome · receiver logged a request"]
+    class Rule boundary
+    class Allow normal
+    class Deny denied
+    classDef boundary fill:#e0e7ff,stroke:#4f46e5,color:#111827,stroke-width:2px
+    classDef normal fill:#dcfce7,stroke:#15803d,color:#14532d,stroke-width:2px
+    classDef denied fill:#fce7f3,stroke:#be185d,color:#831843,stroke-width:2px
 ```
 
 ## What I verified
