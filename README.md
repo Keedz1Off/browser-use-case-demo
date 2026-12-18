@@ -1,21 +1,21 @@
-# Browser Use
+# Browser Use — Case Study Demo
 
-Stefan Somin's case study of a browser tool's navigation boundary.
+A public case study of a browser tool's navigation boundary.
 
-**Expected behavior.** When the tool reports that navigation was blocked, the network outcome should match the reported decision.
+## What went wrong
 
-**My work.** I compared the tool's reported outcome with the request log from a receiver I controlled.
-
-**Observed behavior.** The tool reported a block while the receiver recorded a request.
+A navigation block should prevent the associated network request. In a direct tool test, the tool reported a block while a receiver I controlled recorded a request from the test.
 
 ```mermaid
 flowchart LR
-    C["Local test"] --> A["Tool reports a block"]
-    C --> B["Receiver records a request"]
-    A --> R["Observations differ"]
-    B --> R
+    Test["Controlled tool call"] --> Response["Tool reports a block"]
+    Test --> Network["Receiver records a request"]
+    Response --> Result["The observations disagree"]
+    Network --> Result
 ```
 
-The result covers the observed navigation path in the test environment.
+## What I verified
 
-[MatrixBound Demo](https://github.com/Keedz1Off/MatrixBound-demo)
+I compared the tool response with the receiver's request log. The result covers the navigation path observed in that test environment.
+
+[MatrixBound Case Study Demos](https://github.com/Keedz1Off/MatrixBound-demo)
